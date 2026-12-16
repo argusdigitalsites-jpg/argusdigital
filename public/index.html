@@ -1,8 +1,449 @@
-{
-"name": "argusdigital",
-"compatibility_date": "2026-12-16",
-"assets": {
-"directory": "./public",
-"not_found_handling": "single-page-application"
-}
-}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23232135'/%3E%3Cg stroke='%234e3c1a' stroke-width='4.4' stroke-linecap='butt'%3E%3Cline x1='17.8' y1='2.6' x2='6.6' y2='27.6'/%3E%3Cline x1='17.8' y1='2.6' x2='28.8' y2='27.6'/%3E%3C/g%3E%3Cg stroke='%23a8873f' stroke-width='4.4' stroke-linecap='butt'%3E%3Cline x1='16' y1='4' x2='4.8' y2='29'/%3E%3Cline x1='16' y1='4' x2='27' y2='29'/%3E%3C/g%3E%3Cpolygon points='13.9,4.1 18,4.1 16,1' fill='%23e8c877'/%3E%3Cpath d='M 7 21 Q 16 16.5 25 21 Q 16 25.5 7 21 Z' fill='%23232135' stroke='%23a8873f' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='21' r='3' fill='%23a8873f'/%3E%3C/svg%3E" />
+<title>Argus Digital - Operational web infrastructure for local service trades</title>
+<style>
+  :root {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #efeff6; background: #14141d;
+  }
+  body { margin: 0; background:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+    #14141d;
+    background-size: 48px 48px, 48px 48px, auto; }
+  .mono, .kicker, .num, .chip, .btn { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .mark { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; }
+  .mark .word { line-height: 1.05; }
+  .mark .word b { letter-spacing: 0.18em; font-size: 17px; color: #fff; }
+  .mark .word span { letter-spacing: 0.34em; font-size: 9px; color: #8f8da8; }
+  nav { position: sticky; top: 0; background: rgba(20,20,29,0.88); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(168,135,63,0.25); z-index: 5; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+  nav a { color: #b8b7cd; text-decoration: none; font-size: 13.5px; margin-left: 18px; cursor: pointer; }
+  nav a:hover { color: #e8c877; }
+  nav a.on { color: #e8c877; font-weight: 700; }
+  .btn { display: inline-block; background: #a8873f; color: #14141d; text-decoration: none; font-weight: 700; font-size: 14px; padding: 14px 28px; border-radius: 8px; border: 1px solid #c8a452; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; letter-spacing: 0.04em; }
+  .btn:hover { transform: translateY(-2px); background: #c8a452; box-shadow: 0 0 24px rgba(168,135,63,0.4); }
+  .btn.ghost { background: transparent; color: #e8c877; border: 1px solid rgba(168,135,63,0.6); }
+  .btn.ghost:hover { background: rgba(168,135,63,0.12); box-shadow: 0 0 24px rgba(168,135,63,0.2); }
+  .btn.small { padding: 9px 18px; font-size: 12.5px; }
+  .hero { padding: 88px 0 64px; }
+  .hero h1 { font-size: clamp(36px, 6vw, 62px); line-height: 1.06; margin: 20px 0 20px; max-width: 700px; color: #fff; font-weight: 800; letter-spacing: -0.01em; }
+  .hero h1 em { font-style: normal; color: #e8c877; }
+  .hero p.lead { font-size: 18px; color: #b8b7cd; max-width: 580px; line-height: 1.6; margin: 0 0 34px; }
+  .status { display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; font-size: 12px; color: #8f8da8; letter-spacing: 0.08em; padding: 8px 14px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; background: rgba(255,255,255,0.03); }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #7dd87d; box-shadow: 0 0 8px #7dd87d; display: inline-block; }
+  .kicker { letter-spacing: 0.24em; font-size: 11px; font-weight: 700; color: #a8873f; text-transform: uppercase; }
+  .kicker::before { content: "// "; color: #6e5526; }
+  .tagline { letter-spacing: 0.18em; font-size: 13px; font-weight: 700; color: #e8c877; margin: -18px 0 30px; }
+  .page { display: none; }
+  .page.on { display: block; }
+  section { padding: 60px 0; }
+  h2 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 12px; color: #fff; font-weight: 800; letter-spacing: -0.01em; }
+  .sub { color: #b8b7cd; font-size: 16.5px; max-width: 600px; line-height: 1.6; margin: 0 0 36px; }
+  .grid { display: grid; gap: 16px; }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .g5 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .card { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09); border-radius: 10px; padding: 24px; transition: border-color .15s ease, transform .15s ease; }
+  .card:hover { border-color: rgba(168,135,63,0.55); transform: translateY(-2px); }
+  .card h3 { margin: 0 0 8px; font-size: 17px; color: #fff; }
+  .card p { margin: 0; color: #b8b7cd; font-size: 14px; line-height: 1.6; }
+  .num { font-weight: 800; font-size: 12px; color: #e8c877; letter-spacing: 0.18em; }
+  .dark { background: #101018; border-top: 1px solid rgba(168,135,63,0.2); border-bottom: 1px solid rgba(168,135,63,0.2); }
+  .voice li { margin-bottom: 12px; color: #b8b7cd; font-size: 15.5px; line-height: 1.6; }
+  .voice li b { color: #fff; }
+  footer { padding: 36px 0 56px; color: #8f8da8; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.08); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+  /* template showcase cards */
+  .tpl { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09); border-radius: 10px; overflow: hidden; }
+  .tpl .band { height: 96px; padding: 18px 20px; color: #fff; }
+  .tpl .band .t { font-weight: 800; font-size: 17px; letter-spacing: 0.02em; }
+  .tpl .band .s { font-size: 11.5px; opacity: 0.85; margin-top: 2px; }
+  .tpl .body { padding: 16px 20px 18px; }
+  .tpl .body p { font-size: 13.5px; color: #b8b7cd; line-height: 1.55; margin: 0 0 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .chip { font-size: 11px; font-weight: 600; color: #e8c877; background: rgba(168,135,63,0.12); border: 1px solid rgba(168,135,63,0.35); border-radius: 999px; padding: 3px 10px; }
+  .dots { display: flex; gap: 7px; align-items: center; }
+  .dots i { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: inline-block; }
+  .dots span { font-size: 11px; color: #8f8da8; margin-left: 4px; }
+  .cw { border-radius: 10px; padding: 14px; color: #fff; border: 1px solid rgba(255,255,255,0.12); }
+  .cw b { font-size: 13px; display: block; letter-spacing: 0.08em; }
+  .cw span { font-size: 10.5px; opacity: 0.8; }
+  .palette { display: flex; gap: 6px; margin-top: 10px; }
+  .palette i { flex: 1; height: 26px; border-radius: 6px; display: block; border: 1px solid rgba(255,255,255,0.15); }
+  /* template configurator */
+  .cfg { display: flex; flex-direction: column; gap: 16px; margin-bottom: 26px; padding: 20px; border: 1px solid rgba(255,255,255,0.09); border-radius: 10px; background: rgba(255,255,255,0.035); }
+  .cfg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+  .lbl { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: #e8c877; letter-spacing: 0.14em; display: inline-flex; align-items: center; gap: 10px; }
+  select { background: #1a1a26; color: #efeff6; border: 1px solid rgba(168,135,63,0.4); border-radius: 8px; padding: 10px 14px; font-size: 14px; cursor: pointer; }
+  input[type="color"] { width: 46px; height: 32px; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; background: none; padding: 2px; cursor: pointer; }
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+  .chipBtn { font-family: ui-monospace, Consolas, monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #e8c877; background: rgba(168,135,63,0.12); border: 1px solid rgba(168,135,63,0.35); border-radius: 999px; padding: 7px 13px; cursor: pointer; transition: background .15s ease; }
+  .chipBtn:hover { background: rgba(168,135,63,0.3); }
+  .disclaimer { margin: 0 0 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #b8b7cd; background: rgba(255,255,255,0.04); border: 1px dashed rgba(168,135,63,0.45); border-radius: 8px; padding: 10px 14px; display: inline-block; }
+  .frame { border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; overflow: hidden; }
+  .framebar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #232135; }
+  .framebar i { width: 10px; height: 10px; border-radius: 50%; background: #4b4a63; display: inline-block; }
+  .framebar span { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: #8f8da8; margin-left: 10px; letter-spacing: 0.06em; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="mark" onclick="return goPage('home')">
+      <svg width="34" height="34" viewBox="0 0 32 32" aria-label="Argus Digital logo">
+        <g stroke="#4e3c1a" stroke-width="4.4" stroke-linecap="butt">
+          <line x1="17.8" y1="2.6" x2="6.6" y2="27.6"/>
+          <line x1="17.8" y1="2.6" x2="28.8" y2="27.6"/>
+        </g>
+        <g stroke="#a8873f" stroke-width="4.4" stroke-linecap="butt">
+          <line x1="16" y1="4" x2="4.8" y2="29"/>
+          <line x1="16" y1="4" x2="27" y2="29"/>
+        </g>
+        <polygon points="13.9,4.1 18,4.1 16,1" fill="#e8c877"/>
+        <path d="M 7 21 Q 16 16.5 25 21 Q 16 25.5 7 21 Z" fill="#232135" stroke="#a8873f" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="16" cy="21" r="3" fill="#a8873f"/>
+        <circle cx="16" cy="21" r="1.3" fill="#232135"/>
+      </svg>
+      <div class="word"><b>ARGUS</b><br /><span>DIGITAL</span></div>
+    </div>
+    <div>
+      <a id="nav-home" onclick="return goPage('home')">Home</a>
+      <a id="nav-system" onclick="return goPage('system')">The system</a>
+      <a id="nav-security" onclick="return goPage('security')">Security</a>
+      <a id="nav-templates" onclick="return goPage('templates')">Templates</a>
+      <a id="nav-process" onclick="return goPage('process')">How it works</a>
+      <a class="btn small" onclick="return goPage('contact')">Get your site</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ PAGE: HOME ============ -->
+<div class="page on" id="page-home">
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">Argus Digital - Twin Cities metro</div>
+      <h1>Operational web infrastructure for the <em>service trades.</em></h1>
+      <p class="lead">Argus Digital deploys a complete digital stack for local service businesses: a conversion-engineered public site, a private operations console, and telemetry-managed advertising, all reading and writing a single source of truth. Commissioned in days, hardened from the first request.</p>
+      <p class="tagline mono">YOUR BUSINESS TYPE. YOUR COLORS. OUR TEMPLATES AND ADS.</p>
+      <button class="btn" onclick="return goPage('contact')">Get your site</button>
+      <button class="btn ghost" style="margin-left:12px;" onclick="return goPage('templates')">Inspect the templates</button>
+      <div class="status mono"><i></i>SYSTEM ONLINE - EDGE-SECURED - TWENTY-FOUR SEVEN</div>
+    </div>
+  </header>
+
+  <section style="background:rgba(255,255,255,0.02); border-top:1px solid rgba(255,255,255,0.06); border-bottom:1px solid rgba(255,255,255,0.06);">
+    <div class="wrap">
+      <div class="kicker">The Argus Site System</div>
+      <h2>One platform. Six subsystems. Zero integration debt.</h2>
+      <p class="sub">Most operators are sold either a static brochure or a fragile constellation of disconnected subscriptions. The Argus Site System replaces both with a single integrated platform: public site, private console, and field tooling sharing one data plane, so nothing is re-typed, duplicated, or lost between systems.</p>
+      <div class="grid g3">
+        <div class="card"><div class="num">01 / SITE</div><h3>The public interface</h3><p>A mobile-first, search-optimized site engineered for conversion: services, service-area coverage, verified reviews, and a quote pipeline that writes leads directly into your operations console. Every request routed through the edge.</p></div>
+        <div class="card"><div class="num">02 / CONSOLE</div><h3>The owner console</h3><p>An authenticated command surface for the business: inbound requests, live calendar, crew assignment, invoicing, payments, expense capture, and tax aggregation. The entire operation, legible on a single screen, from any device.</p></div>
+        <div class="card"><div class="num">03 / FIELD</div><h3>The crew layer</h3><p>Crew members check in from the field, appear as live coordinates on the operations map, and log hours against jobs in real time. You hold a continuous, accurate picture of who is where, and on what.</p></div>
+        <div class="card"><div class="num">04 / PAYMENTS</div><h3>The revenue leg</h3><p>Every invoice can carry a hosted payment link that reconciles itself on settlement. Cash and check are captured in the same ledger, so the books remain whole without monthly archaeology.</p></div>
+        <div class="card"><div class="num">05 / SIGNAL</div><h3>Advertising with telemetry</h3><p>Instagram and Facebook campaigns, configured and managed for you, with performance piped into your own console. You never open an ad dashboard to learn what your budget did.</p></div>
+        <div class="card"><div class="num">06 / SUPPORT</div><h3>One point of contact</h3><p>Hosting, deployment, backups, security posture, and change requests are bundled into the plan. You run the work; we hold the infrastructure.</p></div>
+      </div>
+      <p class="sub" style="margin-top:28px; font-size:14px;">The entire stack ships hardened: full-transport encryption, strict security headers, an edge firewall, and adversarial-input filtering on every plan, at every tier. <a style="color:#e8c877; font-weight:700; cursor:pointer; text-decoration:underline;" onclick="return goPage('security')">Review the security architecture.</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="text-align:center;">
+      <div class="kicker" style="display:inline-block;">Five trades, one engine</div>
+      <h2>Start from a proven architecture. Ship in your identity.</h2>
+      <p class="sub" style="margin-left:auto; margin-right:auto;">Each specialized trade gets a template engineered for how that trade converts, then customized to the client: layout, organization, and colors are all rebuilt around your business. Twenty-five combinations, one codebase.</p>
+      <button class="btn" onclick="return goPage('templates')">Browse the gallery</button>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: SYSTEM ============ -->
+<div class="page" id="page-system">
+  <section style="background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06);">
+    <div class="wrap">
+      <div class="kicker">The Argus Site System</div>
+      <h2>One system. Six subsystems.</h2>
+      <p class="sub">The public site, the owner console, and the field tools operate against the same data plane. A record is created once, flows through the pipeline on its own, and is never re-keyed. No export files, no duplicate entries, no triple subscription stack.</p>
+      <div class="grid g3">
+        <div class="card"><div class="num">01 / SITE</div><h3>The public interface</h3><p>Services, coverage area, reviews, and a quote intake that writes directly into your pipeline. Mobile-first, edge-cached, fast by construction.</p></div>
+        <div class="card"><div class="num">02 / CONSOLE</div><h3>The owner console</h3><p>Authenticate from anywhere: requests, calendar, crew, invoices, payments, expenses, and tax totals, in one operational view.</p></div>
+        <div class="card"><div class="num">03 / FIELD</div><h3>The crew layer</h3><p>Phone-native check-ins, live map coordinates, and hours attributed to jobs as they happen.</p></div>
+        <div class="card"><div class="num">04 / PAYMENTS</div><h3>The revenue leg</h3><p>Hosted payment links that reconcile on settlement; cash and check recorded in the same ledger.</p></div>
+        <div class="card"><div class="num">05 / SIGNAL</div><h3>Advertising with telemetry</h3><p>Managed campaigns whose performance surfaces inside your console, in plain numbers.</p></div>
+        <div class="card"><div class="num">06 / SUPPORT</div><h3>One point of contact</h3><p>Hosting, backups, security posture, and change requests are part of the plan.</p></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="kicker">Why it wins</div>
+      <h2>Most web work terminates at the brochure. Ours runs the operation.</h2>
+      <p class="sub">Every capability below is a live subsystem of the platform, not a roadmap item. Together they close the loop from first click to banked revenue.</p>
+      <div class="grid g3">
+        <div class="card"><div class="num">PIPELINE</div><h3>Quotes become records, not emails</h3><p>A submission on the site materializes in your console as a lead with its own audit trail. Quote it, schedule it, assign a crew, invoice it: one record, one history, zero re-entry between tools.</p></div>
+        <div class="card"><div class="num">CALENDAR</div><h3>Two-way calendar synchronization</h3><p>Every scheduled job publishes to your Google Calendar with the full event brief: client, address, crew, quote, and notes. Reschedule once in the console and the calendar follows instantly; the dispatch record and the calendar never disagree.</p></div>
+        <div class="card"><div class="num">GPS</div><h3>Live crew telemetry</h3><p>Crew check-ins stream coordinates to the operations map. At any moment you know who is on site, who is in transit, and who is unassigned: dispatch decisions made from data, not from phone-tag.</p></div>
+        <div class="card"><div class="num">LABOR</div><h3>Hours attributed to jobs</h3><p>Check-in and check-out timestamps accrue against each job, giving you a true labor cost per project. Bid the next job on evidence, not memory.</p></div>
+        <div class="card"><div class="num">INVENTORY</div><h3>Materials tracked against work</h3><p>Record materials consumed on each job and the system maintains a running inventory position. Reorder points become visible before a job stalls for a missing part, and material cost lands on the same job record as labor.</p></div>
+        <div class="card"><div class="num">ACCOUNTING</div><h3>Ledger-grade bookkeeping</h3><p>Revenue, expenses, and sales tax are captured transactionally as they occur, then aggregated into monthly and annual summaries. Tax season becomes an export, not a reconstruction project.</p></div>
+        <div class="card"><div class="num">RECONCILIATION</div><h3>Payments that mark themselves paid</h3><p>Card payments settle through hosted checkout and write their own confirmation back to the invoice. Cash and check enter the same ledger, so gross and net stay honest across every payment type.</p></div>
+        <div class="card"><div class="num">ANALYTICS</div><h3>Lost-job intelligence</h3><p>Quotes you do not win are recorded with the same rigor as the ones you do, and the console computes your live success rate. The pattern in your losses is usually your best sales coach.</p></div>
+        <div class="card"><div class="num">SIGNAL</div><h3>Ad spend with a return path</h3><p>Campaign results report into the same console that runs your schedule, so ad-generated leads flow through the identical pipeline as organic ones. Spend and outcome, finally in the same frame.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: SECURITY ============ -->
+<div class="page" id="page-security">
+  <section style="background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06);">
+    <div class="wrap">
+      <div class="kicker">Security &amp; privacy</div>
+      <h2>Your customers trust you with their address. We architect for that.</h2>
+      <p class="sub">Every Argus deployment ships with the same security baseline: the encryption, header policy, and edge protection normally reserved for organizations with a dedicated IT function. It is part of the platform, not an upsell.</p>
+      <div class="grid g3">
+        <div class="card"><div class="num">01 / TLS</div><h3>Encryption in transit, everywhere</h3><p>Every page, form, and request travels over HTTPS with certificates that renew automatically. No visitor ever transmits an address or phone number in the clear.</p></div>
+        <div class="card"><div class="num">02 / CSP</div><h3>Strict browser policy</h3><p>A hardened Content-Security-Policy and header set on every response blocks clickjacking, script injection, and cross-site attacks. The site declares exactly what each browser may load, and nothing else.</p></div>
+        <div class="card"><div class="num">03 / EDGE</div><h3>Perimeter firewall</h3><p>Every domain runs behind a web application firewall at the edge: DDoS absorption, bot classification, and managed attack rulesets, included on every plan at no additional cost.</p></div>
+        <div class="card"><div class="num">04 / INPUT</div><h3>Adversarial-input filtering</h3><p>Hidden honeypot fields and per-source rate limits neutralize automated submission floods before they reach your inbox. The pipeline receives requests, not noise.</p></div>
+        <div class="card"><div class="num">05 / ACCESS</div><h3>Authenticated owner access</h3><p>The console is gated by a passcode that never exists in the client codebase, with session tokens that expire. Infrastructure accounts carry two-factor authentication end to end.</p></div>
+        <div class="card"><div class="num">06 / DR</div><h3>Automated backups</h3><p>Your operational data - clients, schedules, invoices - is snapshotted on a schedule to encrypted cloud storage. Catastrophic failure elsewhere is a restore event, not a business event.</p></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="kicker">The honest part</div>
+      <h2>What we never do.</h2>
+      <ul class="voice" style="list-style:none; padding:0; max-width:680px;">
+        <li><b>We never store card numbers.</b> Online payments run through Square's hosted checkout. Card data never touches your site, your records, or us.</li>
+        <li><b>We never sell or share your customer list.</b> Your clients are your clients. Marketing opt-ins belong to you, not to an ad network.</li>
+        <li><b>We never put secrets in the website.</b> Credentials live in server-side protected storage, the only place they function and the only place they exist.</li>
+        <li><b>We never leave a door open for later.</b> Security is part of the commissioning week, not a future line item you have to remember to buy.</li>
+      </ul>
+      <p class="sub" style="margin-top:24px; font-size:14px;">Plain-language summary: if you can say your site is secure and explain it in one minute, your customers will believe you. This page is that minute.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: TEMPLATES ============ -->
+<div class="page" id="page-templates">
+  <section>
+    <div class="wrap">
+      <div class="kicker">The template configurator</div>
+      <h2>Select a business type. Configure your palette. Watch it restyle.</h2>
+      <p class="sub">Each specialized trade ships with a front-page architecture engineered for how that trade converts. Choose your trade below, then dial in your primary and accent colors; the preview restyles live, the same way we tune the real build. And know this from the start: nothing here is fixed. Layout, organization, and color are all customized to fit your business. The template is the engineering starting point, never the ceiling.</p>
+      <div class="cfg">
+        <div class="cfg-row">
+          <label class="lbl" for="tplPick">BUSINESS TYPE</label>
+          <select id="tplPick">
+            <option value="landscaping">Landscaping &amp; lawn care - Evergreen Grounds</option>
+            <option value="plumbing">Plumbing - TrueFlow Plumbing</option>
+            <option value="carpentry">Carpentry &amp; remodeling - Beam &amp; Board Carpentry</option>
+            <option value="electrical">Electrical - BrightWire Electric</option>
+            <option value="roofing">Roofing &amp; exteriors - Summit Ridge Roofing</option>
+          </select>
+        </div>
+        <div class="cfg-row">
+          <label class="lbl">PRIMARY <input type="color" id="cPrimary" value="#0f3520" /></label>
+          <label class="lbl">ACCENT <input type="color" id="cAccent" value="#1d7a3e" /></label>
+          <div class="presets">
+            <button type="button" class="chipBtn" data-p="#0f3520" data-a="#1d7a3e">FOREST</button>
+            <button type="button" class="chipBtn" data-p="#0b2545" data-a="#1c6bb2">HARBOR</button>
+            <button type="button" class="chipBtn" data-p="#7a2f16" data-a="#c65a2a">EMBER</button>
+            <button type="button" class="chipBtn" data-p="#232135" data-a="#6c5ce7">MIDNIGHT</button>
+            <button type="button" class="chipBtn" data-p="#3f4448" data-a="#a8873f">STONE</button>
+          </div>
+        </div>
+      </div>
+      <p class="disclaimer mono">BASIC TEMPLATE. MORE ADVANCED AESTHETICS AND ENGINEERING OFFERED.</p>
+      <div class="frame">
+        <div class="framebar"><i></i><i></i><i></i><span id="tplUrl">evergreengrounds.com</span></div>
+        <div id="tplPreview"></div>
+      </div>
+      <p class="sub" style="margin-top:24px; font-size:14px;">Background tints and text inks are derived automatically from your two choices, so this preview reflects the real tuning engine. Layout is equally yours: section order, hero style, page organization, and content structure are re-composed around how your business actually sells. When you are ready, request the live showcase to click through the full template on your own device.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: PROCESS ============ -->
+<div class="page" id="page-process">
+  <section class="dark">
+    <div class="wrap">
+      <div class="kicker">How it works</div>
+      <h2>From first call to first booking in approximately one week.</h2>
+      <p class="sub">No agency retainer. No six-week discovery phase. No unexplained invoices.</p>
+      <div class="grid g3">
+        <div class="card"><div class="num">DAY 1</div><h3>Select your architecture</h3><p>A thirty-minute call. You choose your trade template and your colors, and hand over services, service area, and photography if you have it.</p></div>
+        <div class="card"><div class="num">DAY 2-3</div><h3>We build</h3><p>Your identity is compiled in: name, palette, voice, service catalog, pricing signals. The console is bound to the same data plane as the site.</p></div>
+        <div class="card"><div class="num">DAY 4-5</div><h3>You sign off</h3><p>You click through the real site on your phone and your laptop. We iterate copy and color until it reads and renders like you.</p></div>
+        <div class="card"><div class="num">DAY 6</div><h3>Go live</h3><p>The domain attaches, the site publishes, the console activates. We walk you through the owner view end to end.</p></div>
+        <div class="card"><div class="num">WEEK 2+</div><h3>Scale</h3><p>When you are ready, advertising comes online. You monitor results from the same console you already run the business from.</p></div>
+        <div class="card"><div class="num">ALWAYS</div><h3>Continuous coverage</h3><p>Hosting, backups, security posture, and change requests are part of the plan. One email reaches a real person.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE: CONTACT ============ -->
+<div class="page" id="page-contact">
+  <section style="background:rgba(255,255,255,0.02);">
+    <div class="wrap" style="text-align:center; padding-top:80px; padding-bottom:100px;">
+      <div class="kicker" style="display:inline-block;">Get your site</div>
+      <h2>Your customers are searching. Be what they find.</h2>
+      <p class="sub" style="margin-left:auto; margin-right:auto;">Tell us your trade and your town. We will show you your site, in your colors, before you pay a thing.</p>
+      <a class="btn" href="mailto:argusdigitalsites@gmail.com">argusdigitalsites@gmail.com</a>
+      <p class="mono" style="color:#8f8da8; font-size:12px; margin-top:26px; letter-spacing:0.08em;">SERVING THE TWIN CITIES AND THE TRADES THAT KEEP IT RUNNING</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="mark" onclick="return goPage('home')">
+      <svg width="24" height="24" viewBox="0 0 32 32"><g stroke="#4e3c1a" stroke-width="4.4" stroke-linecap="butt"><line x1="17.8" y1="2.6" x2="6.6" y2="27.6"/><line x1="17.8" y1="2.6" x2="28.8" y2="27.6"/></g><g stroke="#a8873f" stroke-width="4.4" stroke-linecap="butt"><line x1="16" y1="4" x2="4.8" y2="29"/><line x1="16" y1="4" x2="27" y2="29"/></g><polygon points="13.9,4.1 18,4.1 16,1" fill="#e8c877"/><path d="M 7 21 Q 16 16.5 25 21 Q 16 25.5 7 21 Z" fill="#232135" stroke="#a8873f" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="21" r="3" fill="#a8873f"/><circle cx="16" cy="21" r="1.3" fill="#232135"/></svg>
+      <div class="word"><b style="font-size:13px;">ARGUS</b> <span style="letter-spacing:0.3em; font-size:8px;">DIGITAL</span></div>
+    </div>
+    <span>Operational web infrastructure for the service trades.</span>
+    <span>Argus Digital - Minneapolis, MN</span>
+  </div>
+</footer>
+
+<script>
+  /* client-side page switching: each nav link swaps the visible page block
+     instead of navigating the frame (safe inside the canvas preview) */
+  var PAGES = ["home", "system", "security", "templates", "process", "contact"];
+  function goPage(id) {
+    for (var i = 0; i < PAGES.length; i++) {
+      var pg = document.getElementById("page-" + PAGES[i]);
+      var nv = document.getElementById("nav-" + PAGES[i]);
+      if (pg) pg.className = "page" + (PAGES[i] === id ? " on" : "");
+      if (nv) nv.className = PAGES[i] === id ? "on" : "";
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return false;
+  }
+
+  /* ===== template configurator ===== */
+  function hexToRgb(h) {
+    h = h.replace("#", "");
+    return [parseInt(h.substring(0, 2), 16), parseInt(h.substring(2, 4), 16), parseInt(h.substring(4, 6), 16)];
+  }
+  function mix(c1, c2, t) {
+    var a = hexToRgb(c1), b = hexToRgb(c2), r = [];
+    for (var i = 0; i < 3; i++) r[i] = Math.round(a[i] + (b[i] - a[i]) * t);
+    return "rgb(" + r[0] + "," + r[1] + "," + r[2] + ")";
+  }
+  var TRADES = {
+    landscaping: { name: "Evergreen Grounds", url: "evergreengrounds.com", hero: "split", head: "Your lawn, handled. Same crew, same day, every week.", sub: "Mowing, cleanups, and seasonal care across your whole yard.", badges: ["LICENSED & INSURED", "5.0 ON GOOGLE", "SAME CREW EVERY VISIT"], services: [["Weekly mowing", "Mulching, trimming, and edging on a fixed weekly route with the same two-person crew."], ["Seasonal cleanups", "Spring and fall cleanups, leaf haul-away, and bed prep timed to the Minnesota season."], ["Mulch, beds & plantings", "Fresh mulch, shrub and perennial care, and new bed installs that come back every year."]], steps: ["Free quote & yard walk", "Fixed weekly schedule", "Same crew, same day"], quote: ["They show up the same day every week. The lawn has never looked better.", "Homeowner - Maple Grove"], cta: "Get your free quote", chips: ["Weekly mowing", "Spring cleanups", "Mulch & beds", "Snow removal"] },
+    plumbing: { name: "TrueFlow Plumbing", url: "trueflowplumbing.com", hero: "band", head: "Burst pipe at midnight? We are already on the way.", sub: "Up-front pricing. Licensed and insured. 24/7 emergency dispatch.", badges: ["MN MASTER LICENSE", "UP-FRONT PRICING", "24/7 LIVE DISPATCH"], services: [["Emergency repairs", "Burst pipes, active leaks, and no-water calls answered around the clock by a licensed tech."], ["Water heaters", "Same-day tank and tankless installs with the unit hauled away and the warranty registered."], ["Drains & repipes", "Camera-scoped drain clearing and whole-home repipes with a written scope before we open a wall."]], steps: ["Call - a human answers", "Tech en route, price before work", "Fixed, tested & documented"], quote: ["Called at 11pm, had hot water by morning. The price was exactly what they quoted on the phone.", "Homeowner - St. Paul"], cta: "Call now - a tech is nearby", chips: ["24/7 repairs", "Water heaters", "Drain clearing", "Repipes"] },
+    carpentry: { name: "Beam & Board Carpentry", url: "beambandboard.com", hero: "card", head: "Built once. Built right. Built for the way you live.", sub: "Decks, trim, and basement finishes with a fixed plan and a clean site.", badges: ["FREE DESIGN CONSULT", "FIXED-BID CONTRACTS", "CLEAN-SITE GUARANTEE"], services: [["Decks & porches", "Composite and cedar decks engineered for Minnesota winters, permitted and built to outlast them."], ["Trim & built-ins", "Interior trim, wainscot, and custom built-ins matched to your existing woodwork."], ["Basement finishes", "Full basement build-outs: framing, egress, finish, and a walkthrough before final payment."]], steps: ["Design consult at your table", "Fixed bid - no surprises", "Build, walkthrough, done"], quote: ["The bid never moved, and they swept the driveway before leaving. That is rare.", "Homeowner - Edina"], cta: "Plan my project", chips: ["Decks & porches", "Trim & built-ins", "Basements", "Repairs"] },
+    electrical: { name: "BrightWire Electric", url: "brightwireelectric.com", hero: "soft", head: "Done safely. Done once. Done to code.", sub: "Panels, EV chargers, and rewiring, permitted and inspected.", badges: ["LICENSED & BONDED", "PERMITS PULLED FOR YOU", "CODE-CERTIFIED WORK"], services: [["Panel upgrades", "200-amp service upgrades and panel replacements with the utility coordinated and the permit closed."], ["EV chargers", "Level-2 home charging installed, load-calculated, and rebate paperwork filled out for you."], ["Whole-home rewiring", "Knob-and-tube and aluminum remediation with a room-by-room plan and inspection sign-off."]], steps: ["Assess & load-calculate", "Permit pulled, work scheduled", "Inspected & signed off"], quote: ["Permit, inspection, done. The inspector actually complimented the panel work.", "Homeowner - Bloomington"], cta: "Book an electrician", chips: ["Panel upgrades", "EV chargers", "Rewiring", "Lighting"] },
+    roofing: { name: "Summit Ridge Roofing", url: "summitridgeroofing.com", hero: "industrial", head: "Storm season ends here. Free drone inspection.", sub: "Insurance documentation included. If your roof is fine, we say so.", badges: ["FREE DRONE INSPECTION", "INSURANCE-GRADE DOCUMENTATION", "NO SCARE TACTICS"], services: [["Drone inspections", "High-resolution drone scans of every slope, delivered as a written report with footage."], ["Full replacement", "Architectural shingle and steel roof systems installed to manufacturer specification."], ["Storm & hail claims", "Damage documentation formatted for your insurer, with an adjuster meeting on site."]], steps: ["Drone scan & report", "Straight answer: repair or replace", "Warranty on file when we leave"], quote: ["They told us the roof had two years left and showed us the footage. Honest company.", "Homeowner - Andover"], cta: "Book a free drone inspection", chips: ["Drone inspections", "Replacement", "Storm claims", "Gutters"] }
+  };
+  function renderTpl() {
+    var key = document.getElementById("tplPick").value;
+    var d = TRADES[key];
+    var p = document.getElementById("cPrimary").value;
+    var a = document.getElementById("cAccent").value;
+    var soft = mix(p, "#ffffff", 0.92);
+    var ink = mix(p, "#000000", 0.55);
+    var edge = mix(p, "#000000", 0.12);
+    document.getElementById("tplUrl").textContent = d.url;
+    var btn = function (bg, label) {
+      return '<span style="display:inline-block;margin-top:20px;background:' + bg + ';color:#fff;padding:12px 22px;border-radius:8px;font-weight:700;font-size:14px;">' + label + '</span>';
+    };
+    var hero = "";
+    if (d.hero === "split") {
+      hero = '<div style="display:flex;flex-wrap:wrap;">'
+        + '<div style="flex:1 1 260px;padding:34px 30px;background:#ffffff;"><div style="font-family:Georgia,serif;font-size:30px;line-height:1.15;color:' + ink + ';font-weight:700;">' + d.head + '</div><div style="font-size:14.5px;color:#666;margin:14px 0 4px;">' + d.sub + '</div>' + btn(a, d.cta) + '</div>'
+        + '<div style="flex:1 1 200px;min-height:220px;background:' + p + ';"></div></div>';
+    } else if (d.hero === "band") {
+      hero = '<div style="background:' + p + ';padding:44px 30px;color:#fff;">'
+        + '<span style="display:inline-block;background:' + a + ';color:#fff;font-weight:800;font-size:11px;letter-spacing:0.14em;padding:6px 12px;border-radius:999px;">24/7 EMERGENCY</span>'
+        + '<div style="font-family:Georgia,serif;font-size:32px;line-height:1.12;margin:16px 0 12px;font-weight:700;">' + d.head + '</div>'
+        + '<div style="font-size:15px;opacity:0.85;">' + d.sub + '</div>'
+        + btn(a, d.cta) + '</div>';
+    } else if (d.hero === "card") {
+      hero = '<div style="background:' + soft + ';padding:40px 30px;display:flex;justify-content:center;"><div style="background:#fff;border-radius:14px;padding:30px;max-width:520px;box-shadow:0 12px 30px rgba(0,0,0,0.12);border-top:5px solid ' + a + ';">'
+        + '<div style="font-family:Georgia,serif;font-size:28px;line-height:1.15;color:' + ink + ';font-weight:700;">' + d.head + '</div>'
+        + '<div style="font-size:14.5px;color:#666;margin:12px 0 4px;">' + d.sub + '</div>'
+        + btn(p, d.cta) + '</div></div>';
+    } else if (d.hero === "soft") {
+      hero = '<div style="background:' + soft + ';padding:46px 30px;text-align:center;">'
+        + '<div style="font-family:Georgia,serif;font-size:30px;color:' + ink + ';font-weight:700;">' + d.head + '</div>'
+        + '<div style="font-size:15px;color:#666;margin:14px auto 0;max-width:420px;">' + d.sub + '</div>'
+        + btn(a, d.cta)
+        + '<div style="margin-top:18px;font-size:11.5px;color:' + ink + ';letter-spacing:0.08em;">LICENSED - BONDED - PERMITS PULLED</div></div>';
+    } else {
+      hero = '<div style="background:' + p + ';padding:46px 30px;color:#fff;border-bottom:6px solid ' + a + ';">'
+        + '<div style="font-family:Georgia,serif;font-size:32px;font-weight:800;line-height:1.1;">' + d.head + '</div>'
+        + '<div style="font-size:15px;opacity:0.85;margin-top:12px;">' + d.sub + '</div>'
+        + '<span style="display:inline-block;margin-top:20px;background:' + a + ';color:#fff;padding:12px 22px;border-radius:6px;font-weight:800;font-size:14px;letter-spacing:0.04em;">FREE DRONE INSPECTION</span></div>';
+    }
+    var badges = "";
+    for (var b = 0; b < d.badges.length; b++) {
+      badges += '<span style="font-size:10.5px;font-weight:700;letter-spacing:0.1em;color:' + ink + ';border:1px solid ' + edge + ';border-radius:999px;padding:5px 12px;background:' + soft + ';">' + d.badges[b] + '</span>';
+    }
+    var badgesBar = '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px 22px;border-bottom:1px solid rgba(0,0,0,0.06);">' + badges + '</div>';
+    var svc = "";
+    for (var i = 0; i < d.services.length; i++) {
+      svc += '<div style="flex:1 1 180px;background:#fff;border:1px solid ' + edge + ';border-top:4px solid ' + a + ';border-radius:10px;padding:16px;">'
+        + '<div style="font-weight:700;font-size:14px;color:' + ink + ';margin-bottom:6px;">' + d.services[i][0] + '</div>'
+        + '<div style="font-size:12px;color:#666;line-height:1.5;">' + d.services[i][1] + '</div></div>';
+    }
+    var services = '<div style="padding:26px 22px;">'
+      + '<div style="font-size:11px;font-weight:800;letter-spacing:0.16em;color:' + a + ';margin-bottom:14px;">SERVICES</div>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:12px;">' + svc + '</div></div>';
+    var steps = "";
+    for (var s = 0; s < d.steps.length; s++) {
+      steps += '<div style="display:flex;align-items:center;gap:8px;"><span style="width:20px;height:20px;border-radius:50%;background:' + a + ';color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;">' + (s + 1) + '</span><span style="font-size:12.5px;color:' + ink + ';font-weight:600;">' + d.steps[s] + '</span></div>';
+    }
+    var stepsBar = '<div style="background:' + soft + ';padding:18px 22px;display:flex;flex-wrap:wrap;gap:18px;justify-content:center;border-top:1px solid rgba(0,0,0,0.05);border-bottom:1px solid rgba(0,0,0,0.05);">' + steps + '</div>';
+    var review = '<div style="padding:26px 22px;text-align:center;">'
+      + '<div style="color:' + a + ';font-size:16px;letter-spacing:3px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>'
+      + '<div style="font-family:Georgia,serif;font-style:italic;font-size:16.5px;color:' + ink + ';max-width:520px;margin:10px auto 6px;line-height:1.45;">"' + d.quote[0] + '"</div>'
+      + '<div style="font-size:12px;color:#888;">' + d.quote[1] + '</div></div>';
+    var ctaBand = '<div style="background:' + p + ';padding:30px 22px;text-align:center;">'
+      + '<div style="color:#fff;font-family:Georgia,serif;font-size:21px;font-weight:700;margin-bottom:14px;">' + d.cta + ' - before the season gets ahead of you.</div>'
+      + '<span style="display:inline-block;background:' + a + ';color:#fff;padding:12px 26px;border-radius:8px;font-weight:700;font-size:14px;">Get a free quote</span>'
+      + '<span style="display:inline-block;margin-left:12px;color:#fff;font-weight:700;font-size:14px;">(612) 555-0134</span></div>';
+    var chips = "";
+    for (var c = 0; c < d.chips.length; c++) {
+      chips += '<span style="display:inline-block;margin:0 6px 6px 0;font-size:11.5px;color:' + ink + ';background:' + soft + ';border:1px solid ' + edge + ';border-radius:999px;padding:5px 12px;">' + d.chips[c] + '</span>';
+    }
+    document.getElementById("tplPreview").innerHTML =
+      '<div style="background:#fff;font-family:system-ui,sans-serif;">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid rgba(0,0,0,0.08);"><b style="color:' + p + ';font-size:16px;">' + d.name + '</b><span style="font-size:12.5px;color:' + ink + ';font-weight:700;">(612) 555-0134</span></div>'
+      + hero
+      + badgesBar
+      + services
+      + stepsBar
+      + review
+      + ctaBand
+      + '<div style="padding:16px 22px;">' + chips + '</div>'
+      + '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 22px;background:' + soft + ';font-size:12px;color:' + ink + ';"><span>5.0 - 47 Google reviews</span><span>Serving the metro and surrounding towns</span></div>'
+      + '</div>';
+  }
+  document.getElementById("tplPick").onchange = renderTpl;
+  document.getElementById("cPrimary").oninput = renderTpl;
+  document.getElementById("cAccent").oninput = renderTpl;
+  var presetBtns = document.querySelectorAll(".chipBtn");
+  for (var j = 0; j < presetBtns.length; j++) {
+    presetBtns[j].onclick = function () {
+      document.getElementById("cPrimary").value = this.getAttribute("data-p");
+      document.getElementById("cAccent").value = this.getAttribute("data-a");
+      renderTpl();
+    };
+  }
+  renderTpl();
+</script>
+</body>
+</html>
