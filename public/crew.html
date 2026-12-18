@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- MJ's Home Improvements - crew clock page (crew.html). Deploy this file to the repo root. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0f3520" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Crew Clock" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<title>MJ's Crew Clock</title>
+<style>
+  :root { font-family: system-ui, -apple-system, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #f2f7f3; color: #182420; display: flex; justify-content: center; }
+  .card { width: 100%; max-width: 420px; margin: 16px; }
+  .top { background: #0f3520; color: #fff; border-radius: 16px 16px 0 0; padding: 18px 20px; }
+  .top h1 { margin: 0; font-size: 18px; letter-spacing: 0.02em; }
+  .top p { margin: 4px 0 0; font-size: 12px; opacity: 0.75; }
+  .body { background: #fff; border: 1px solid #dbe5de; border-top: 0; border-radius: 0 0 16px 16px; padding: 18px 20px 24px; }
+  label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #5a6b5f; margin: 14px 0 5px; }
+  select, input { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #c9d6cc; border-radius: 10px; background: #fbfdfb; color: #182420; }
+  select:focus, input:focus { outline: none; border-color: #1d7a3e; }
+  .row { display: flex; gap: 10px; margin-top: 18px; }
+  button { flex: 1; padding: 16px 8px; font-size: 16px; font-weight: 800; border: 0; border-radius: 12px; cursor: pointer; }
+  #in { background: #1d7a3e; color: #fff; }
+  #out { background: #e5efe8; color: #0f3520; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .status { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: #f2f7f3; font-size: 13px; line-height: 1.5; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; background: #9aa8a0; }
+  .dot.on { background: #1d7a3e; }
+  .msg { margin-top: 10px; font-size: 13px; color: #7d3c3c; min-height: 18px; }
+  .foot { margin-top: 16px; font-size: 11px; color: #8b988f; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <h1>MJ's Home Improvements</h1>
+    <p>Crew clock - clock in and out from your phone. Hours go straight to payroll.</p>
+  </div>
+  <div class="body">
+    <label for="who">WHO ARE YOU</label>
+    <select id="who"><option value="">Loading crew...</option></select>
+    <label for="job">JOB # (OPTIONAL)</label>
+    <input id="job" type="number" inputmode="numeric" placeholder="e.g. 17" />
+    <div class="row">
+      <button id="in" type="button">CLOCK IN</button>
+      <button id="out" type="button" disabled>CLOCK OUT</button>
+    </div>
+    <div class="status" id="st"><span class="dot" id="dot"></span><span id="sttxt">Pick your name to start.</span></div>
+    <div class="msg" id="msg"></div>
+    <div class="foot">
+      Location sharing lets the owner see you are on site. A position ping is sent
+      when you clock in, when you clock out, and every 2 minutes while this page
+      stays open. Keep the page open during the job for continuous tracking; the
+      clock in and out records are saved either way.
+      To install as an app: Android - menu, "Add to Home screen". iPhone - Share,
+      "Add to Home Screen". It then opens full screen with its own icon.
+    </div>
+  </div>
+</div>
+<script>
+  /* live MJ Data Server endpoint (public actions only: crewNames, crewClock,
+     crewStatus, submitLocation - no passcode, no secrets in this file) */
+  var API_URL = "https://script.google.com/macros/s/AKfycbyzqNkKU8gjtMlyUsJvoVF_Gz7WPtc_oN2T-LvwbOvSVstLG1W49pkzuSezh6Bvqa8-DA/exec";
+  var pingTimer = null;
+  var lastPos = null;
+
+  function $(id) { return document.getElementById(id); }
+  function call(action, body) {
+    var url = API_URL + "?action=" + encodeURIComponent(action);
+    var opts = body
+      ? { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), redirect: "follow" }
+      : { method: "GET", redirect: "follow" };
+    return fetch(url, opts).then(function (r) { return r.json(); })
+      .catch(function () { return { error: "Cannot reach the server. Check your connection." }; });
+  }
+  function say(t) { $("msg").textContent = t || ""; }
+  function fmt(d) {
+    var dt = new Date(d);
+    return isNaN(dt) ? String(d || "") : dt.toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
+  }
+  function setStatus(state, when) {
+    var on = state === "in";
+    $("dot").className = "dot" + (on ? " on" : "");
+    $("sttxt").textContent = on
+      ? "Clocked in since " + fmt(when) + ". Stay safe out there."
+      : (state === "out" ? "Last clock-out: " + fmt(when) : "Not clocked in.");
+    $("in").disabled = on;
+    $("out").disabled = !on;
+  }
+  function refreshStatus() {
+    var name = $("who").value;
+    if (!name) return;
+    call("crewStatus", { name: name }).then(function (r) {
+      if (r && r.ok) setStatus(r.state === "in" ? "in" : (r.state === "out" ? "out" : "none"), r.when);
+      else say(r && r.error ? r.error : "");
+    });
+  }
+  function sendPing(name) {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        lastPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        call("submitLocation", { vehicle: name, lat: lastPos.lat, lng: lastPos.lng, sid: "crew-" + name, ua: navigator.userAgent.slice(0, 120) });
+      }, function () {}, { enableHighAccuracy: true, timeout: 8000 });
+    }
+  }
+  function clock(ev) {
+    var name = $("who").value;
+    if (!name) { say("Pick your name first."); return; }
+    say("");
+    sendPing(name);
+    var body = { name: name, event: ev, jobId: Number($("job").value) || 0, lat: lastPos ? lastPos.lat : 0, lng: lastPos ? lastPos.lng : 0 };
+    call("crewClock", body).then(function (r) {
+      if (r && r.ok) {
+        if (r.event === "in") {
+          setStatus("in", r.when);
+          say("Clocked in. Location ping sent.");
+          if (pingTimer) clearInterval(pingTimer);
+          pingTimer = setInterval(function () { sendPing(name); }, 120000);
+        } else {
+          setStatus("out", r.when);
+          say("Clocked out: " + r.hours + "h logged for payroll" + (r.owed ? " ($" + r.owed + " owed)." : "."));
+          if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
+        }
+      } else {
+        say((r && (r.error || r.Error)) || "Clock failed. Try again.");
+      }
+    });
+  }
+  $("in").onclick = function () { clock("in"); };
+  $("out").onclick = function () { clock("out"); };
+  $("who").onchange = function () { say(""); refreshStatus(); };
+
+  call("crewNames").then(function (r) {
+    var sel = $("who");
+    var names = Array.isArray(r) ? r : (r && r.data ? r.data : []);
+    sel.innerHTML = "";
+    if (!names.length) {
+      sel.innerHTML = '<option value="">Crew list unavailable</option>';
+      return;
+    }
+    names.forEach(function (n) {
+      var o = document.createElement("option");
+      o.value = n; o.textContent = n;
+      sel.appendChild(o);
+    });
+    refreshStatus();
+  });
+
+  /* PWA: register the service worker so the page installs to the home screen
+     and opens standalone. It only caches the shell; crew data is always live. */
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
+</script>
+</body>
+</html>
