@@ -136,7 +136,7 @@
       <div class="grid g3">
         <div class="card"><div class="num" data-key="home1-c1n">01 / SITE</div><h3 data-key="home1-c1t">The public interface</h3><p data-key="home1-c1p">A mobile-first, search-optimized site engineered for conversion: services, service-area coverage, verified reviews, and a quote pipeline that writes leads directly into your operations console. Every request routed through the edge.</p></div>
         <div class="card"><div class="num" data-key="home1-c2n">02 / CONSOLE</div><h3 data-key="home1-c2t">The owner console</h3><p data-key="home1-c2p">An authenticated command surface for the business: inbound requests, live calendar, crew assignment, invoicing, payments, expense capture, and tax aggregation. The entire operation, legible on a single screen, from any device.</p></div>
-        <div class="card"><div class="num" data-key="home1-c3n">03 / FIELD</div><h3 data-key="home1-c3t">The crew layer</h3><p data-key="home1-c3p">Crew members check in from the field, appear as live coordinates on the operations map, and log hours against jobs in real time. You hold a continuous, accurate picture of who is where, and on what.</p></div>
+        <div class="card"><div class="num" data-key="home1-c3n">03 / FIELD</div><h3 data-key="home1-c3t">The crew layer - app coming soon</h3><p data-key="home1-c3p">Live today: every client address and scheduled job plotted on your operations map. Coming soon: the crew phone app, with field check-ins, live coordinates, and hours logged against jobs automatically.</p></div>
         <div class="card"><div class="num" data-key="home1-c4n">04 / PAYMENTS</div><h3 data-key="home1-c4t">The revenue leg</h3><p data-key="home1-c4p">Every invoice can carry a hosted payment link that reconciles itself on settlement. Cash and check are captured in the same ledger, so the books remain whole without monthly archaeology.</p></div>
         <div class="card"><div class="num" data-key="home1-c5n">05 / SIGNAL</div><h3 data-key="home1-c5t">Advertising with telemetry</h3><p data-key="home1-c5p">Instagram and Facebook campaigns, configured and managed for you, with performance piped into your own console. You never open an ad dashboard to learn what your budget did.</p></div>
         <div class="card"><div class="num" data-key="home1-c6n">06 / SUPPORT</div><h3 data-key="home1-c6t">One point of contact</h3><p data-key="home1-c6p">Hosting, deployment, backups, security posture, and change requests are bundled into the plan. You run the work; we hold the infrastructure.</p></div>
@@ -165,7 +165,7 @@
       <div class="grid g3">
         <div class="card"><div class="num" data-key="sys1-c1n">01 / SITE</div><h3 data-key="sys1-c1t">The public interface</h3><p data-key="sys1-c1p">Services, coverage area, reviews, and a quote intake that writes directly into your pipeline. Mobile-first, edge-cached, fast by construction.</p></div>
         <div class="card"><div class="num" data-key="sys1-c2n">02 / CONSOLE</div><h3 data-key="sys1-c2t">The owner console</h3><p data-key="sys1-c2p">Authenticate from anywhere: requests, calendar, crew, invoices, payments, expenses, and tax totals, in one operational view.</p></div>
-        <div class="card"><div class="num" data-key="sys1-c3n">03 / FIELD</div><h3 data-key="sys1-c3t">The crew layer</h3><p data-key="sys1-c3p">Phone-native check-ins, live map coordinates, and hours attributed to jobs as they happen.</p></div>
+        <div class="card"><div class="num" data-key="sys1-c3n">03 / FIELD</div><h3 data-key="sys1-c3t">The crew layer - app coming soon</h3><p data-key="sys1-c3p">Client addresses and jobs mapped live today; the crew phone app with field check-ins and automatic hours arrives next.</p></div>
         <div class="card"><div class="num" data-key="sys1-c4n">04 / PAYMENTS</div><h3 data-key="sys1-c4t">The revenue leg</h3><p data-key="sys1-c4p">Hosted payment links that reconcile on settlement; cash and check recorded in the same ledger.</p></div>
         <div class="card"><div class="num" data-key="sys1-c5n">05 / SIGNAL</div><h3 data-key="sys1-c5t">Advertising with telemetry</h3><p data-key="sys1-c5p">Managed campaigns whose performance surfaces inside your console, in plain numbers.</p></div>
         <div class="card"><div class="num" data-key="sys1-c6n">06 / SUPPORT</div><h3 data-key="sys1-c6t">One point of contact</h3><p data-key="sys1-c6p">Hosting, backups, security posture, and change requests are part of the plan.</p></div>
@@ -180,7 +180,7 @@
       <div class="grid g3">
         <div class="card"><div class="num" data-key="sys2-c1n">PIPELINE</div><h3 data-key="sys2-c1t">Quotes become records, not emails</h3><p data-key="sys2-c1p">A submission on the site materializes in your console as a lead with its own audit trail. Quote it, schedule it, assign a crew, invoice it: one record, one history, zero re-entry between tools.</p></div>
         <div class="card"><div class="num" data-key="sys2-c2n">CALENDAR</div><h3 data-key="sys2-c2t">Two-way calendar synchronization</h3><p data-key="sys2-c2p">Every scheduled job publishes to your Google Calendar with the full event brief: client, address, crew, quote, and notes. Reschedule once in the console and the calendar follows instantly; the dispatch record and the calendar never disagree.</p></div>
-        <div class="card"><div class="num" data-key="sys2-c3n">GPS</div><h3 data-key="sys2-c3t">Live crew telemetry</h3><p data-key="sys2-c3p">Crew check-ins stream coordinates to the operations map. At any moment you know who is on site, who is in transit, and who is unassigned: dispatch decisions made from data, not from phone-tag.</p></div>
+        <div class="card"><div class="num" data-key="sys2-c3n">GPS</div><h3 data-key="sys2-c3t">GPS mapping &amp; crew telemetry - app coming soon</h3><p data-key="sys2-c3p">Live today: every client address and scheduled job plotted on the operations map, with scheduling context on each point. Coming soon: the crew phone app streams live coordinates from the field, so you know who is on site and who is in transit: dispatch decisions made from data, not from phone-tag.</p></div>
         <div class="card"><div class="num" data-key="sys2-c4n">LABOR</div><h3 data-key="sys2-c4t">Hours attributed to jobs</h3><p data-key="sys2-c4p">Check-in and check-out timestamps accrue against each job, giving you a true labor cost per project. Bid the next job on evidence, not memory.</p></div>
         <div class="card"><div class="num" data-key="sys2-c5n">INVENTORY</div><h3 data-key="sys2-c5t">Materials tracked against work</h3><p data-key="sys2-c5p">Record materials consumed on each job and the system maintains a running inventory position. Reorder points become visible before a job stalls for a missing part, and material cost lands on the same job record as labor.</p></div>
         <div class="card"><div class="num" data-key="sys2-c6n">ACCOUNTING</div><h3 data-key="sys2-c6t">Ledger-grade bookkeeping</h3><p data-key="sys2-c6p">Revenue, expenses, and sales tax are captured transactionally as they occur, then aggregated into monthly and annual summaries. Tax season becomes an export, not a reconstruction project.</p></div>
@@ -272,7 +272,7 @@
       <p class="sub" data-key="pr1-sub">A flat monthly subscription covers the platform; add-ons are priced per module, so you pay only for what your business runs on. No per-visit billing, no mystery invoices.</p>
       <div class="grid g3">
         <div class="card"><div class="num" data-key="pr1-c1n">BASE / $150 PER MONTH</div><h3 data-key="pr1-c1t">The Argus Site System</h3><p data-key="pr1-c1p">The public site, the owner console, and the crew tools: quotes, calendar, invoicing, payments, inventory, and bookkeeping. Includes a monthly site update and five content customizations of your choosing.</p></div>
-        <div class="card"><div class="num" data-key="pr1-c2n">MODULE / +$100 PER MONTH</div><h3 data-key="pr1-c2t">Crew GPS &amp; hours</h3><p data-key="pr1-c2p">The crew app runs on each employee's phone: live location pings to your operations map and hours logged against jobs automatically. No hardware to buy, mount, or charge.</p></div>
+        <div class="card"><div class="num" data-key="pr1-c2n">MODULE / +$100 PER MONTH</div><h3 data-key="pr1-c2t">Crew GPS &amp; hours - app coming soon</h3><p data-key="pr1-c2p">Live today: job and client GPS mapping on your operations map, included from day one. Coming soon: the crew phone app, with live location pings from each employee's phone and hours logged against jobs automatically. No hardware to buy, mount, or charge.</p></div>
         <div class="card"><div class="num" data-key="pr1-c3n">MODULE / +$50 PER MONTH</div><h3 data-key="pr1-c3t">Ad management</h3><p data-key="pr1-c3p">Facebook and Instagram campaigns, configured and managed for you: setup, creative, and weekly tuning. You cover the ad budget at cost; the management fee is 15 percent of spend when that exceeds the base fee.</p></div>
         <div class="card"><div class="num" data-key="pr1-c4n">MODULE / +$15 PER MONTH</div><h3 data-key="pr1-c4t">Security upgrade</h3><p data-key="pr1-c4p">Rolling out as the platform scales: a raised edge-protection tier with a monthly security and uptime report and priority restore. Current clients get first access the day it launches.</p></div>
       </div>
@@ -383,8 +383,8 @@
     "home1-c2t": "La consola del dueno",
     "home1-c2p": "Una superficie de mando autenticada para el negocio: solicitudes entrantes, calendario en vivo, asignacion de cuadrillas, facturacion, pagos, captura de gastos y agregacion de impuestos. Toda la operacion, legible en una sola pantalla, desde cualquier dispositivo.",
     "home1-c3n": "03 / CAMPO",
-    "home1-c3t": "La capa de cuadrillas",
-    "home1-c3p": "Los integrantes de la cuadrilla se registran desde el campo, aparecen como coordenadas en vivo en el mapa de operaciones y registran horas contra cada trabajo en tiempo real. Mantienes una imagen continua y precisa de quien esta donde, y en que.",
+    "home1-c3t": "La capa de cuadrillas - app en camino",
+    "home1-c3p": "Disponible hoy: cada direccion de cliente y trabajo programado trazado en tu mapa de operaciones. En camino: la app de cuadrilla, con registros desde el campo, coordenadas en vivo y horas registradas contra cada trabajo automaticamente.",
     "home1-c4n": "04 / PAGOS",
     "home1-c4t": "La pata de ingresos",
     "home1-c4p": "Cada factura puede llevar un enlace de pago hospedado que se reconcilia solo al liquidarse. Efectivo y cheque se capturan en el mismo libro, asi las cuentas quedan completas sin arqueologia mensual.",
@@ -408,8 +408,8 @@
     "sys1-c2t": "La consola del dueno",
     "sys1-c2p": "Autenticate desde cualquier lugar: solicitudes, calendario, cuadrillas, facturas, pagos, gastos e impuestos, en una sola vista operativa.",
     "sys1-c3n": "03 / CAMPO",
-    "sys1-c3t": "La capa de cuadrillas",
-    "sys1-c3p": "Registros desde el telefono, coordenadas en vivo en el mapa y horas atribuidas a los trabajos al momento.",
+    "sys1-c3t": "La capa de cuadrillas - app en camino",
+    "sys1-c3p": "Direcciones de clientes y trabajos en el mapa hoy; la app de cuadrilla con registros de campo y horas automaticas llega despues.",
     "sys1-c4n": "04 / PAGOS",
     "sys1-c4t": "La pata de ingresos",
     "sys1-c4p": "Enlaces de pago hospedados que se reconcilian al liquidarse; efectivo y cheque en el mismo libro.",
@@ -429,8 +429,8 @@
     "sys2-c2t": "Sincronizacion de calendario en dos vias",
     "sys2-c2p": "Cada trabajo programado se publica en tu Google Calendar con el informe completo del evento: cliente, direccion, cuadrilla, cotizacion y notas. Reprograma una vez en la consola y el calendario sigue al instante; el despacho y el calendario nunca discrepan.",
     "sys2-c3n": "GPS",
-    "sys2-c3t": "Telemetria de cuadrillas en vivo",
-    "sys2-c3p": "Los registros de la cuadrilla transmiten coordenadas al mapa de operaciones. En cualquier momento sabes quien esta en el sitio, quien va en transito y quien esta sin asignar: decisiones de despacho tomadas con datos, no con telefonazos.",
+    "sys2-c3t": "Mapeo GPS y telemetria de cuadrillas - app en camino",
+    "sys2-c3p": "Disponible hoy: cada direccion de cliente y trabajo programado trazado en el mapa de operaciones, con contexto de programacion en cada punto. En camino: la app de cuadrilla transmite coordenadas en vivo desde el campo, para saber quien esta en el sitio y quien va en transito: decisiones de despacho con datos, no con telefonazos.",
     "sys2-c4n": "MANO DE OBRA",
     "sys2-c4t": "Horas atribuidas a los trabajos",
     "sys2-c4p": "Las marcas de entrada y salida se acumulan contra cada trabajo, dandote un costo real de mano de obra por proyecto. Presupuesta el proximo trabajo con evidencia, no con memoria.",
@@ -496,8 +496,8 @@
     "pr1-c1t": "El Argus Site System",
     "pr1-c1p": "El sitio publico, la consola del dueno y las herramientas de cuadrilla: cotizaciones, calendario, facturacion, pagos, inventario y contabilidad. Incluye una actualizacion mensual del sitio y cinco personalizaciones de contenido a tu eleccion.",
     "pr1-c2n": "MODULO / +$100 POR MES",
-    "pr1-c2t": "GPS y horas de cuadrilla",
-    "pr1-c2p": "La app de cuadrilla corre en el telefono de cada empleado: pings de ubicacion en vivo hacia tu mapa de operaciones y horas registradas contra los trabajos automaticamente. Sin hardware que comprar, montar ni cargar.",
+    "pr1-c2t": "GPS y horas de cuadrilla - app en camino",
+    "pr1-c2p": "Disponible hoy: mapeo GPS de trabajos y clientes en tu mapa de operaciones, incluido desde el primer dia. En camino: la app de cuadrilla, con pings de ubicacion en vivo desde el telefono de cada empleado y horas registradas contra los trabajos automaticamente. Sin hardware que comprar, montar ni cargar.",
     "pr1-c3n": "MODULO / +$50 POR MES",
     "pr1-c3t": "Gestion de anuncios",
     "pr1-c3p": "Campanas de Facebook e Instagram, configuradas y gestionadas para ti: montaje, creatividad y ajuste semanal. Tu cubres el presupuesto publicitario a costo; la tarifa de gestion es el 15 por ciento del gasto cuando excede la tarifa base.",
