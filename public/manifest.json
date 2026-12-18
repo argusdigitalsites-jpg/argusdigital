@@ -1,0 +1,14 @@
+{
+  "name": "MJ's Crew Clock",
+  "short_name": "Crew Clock",
+  "description": "Clock in and out from the job site. Hours go straight to payroll.",
+  "start_url": "./crew.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f7f3",
+  "theme_color": "#0f3520",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
